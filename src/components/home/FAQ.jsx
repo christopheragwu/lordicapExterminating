@@ -24,7 +24,7 @@ const faqs = [
   },
 ];
 
-const FAQ = () => {
+const Faq = () => {
   const [openIndex, setOpenIndex] = useState(null);
 
   const toggle = (i) => {
@@ -113,4 +113,4 @@ const FAQ = () => {
   );
 };
 
-export default FAQ;
+export default Faq;
