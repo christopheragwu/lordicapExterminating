@@ -2,8 +2,8 @@ import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 // ✅ Import your local images
-import ResidentialImg from "../../assets/Residential-Img.jpg";
-import CommercialImg from "../../assets/Commercial-Img.jpg";
+import ResidentialImg from "../../assets/Residential-Img.webp";
+import CommercialImg from "../../assets/Commercial-Img.webp";
 
 const getFadeVariants = (prefersReducedMotion) => ({
   hidden: { opacity: 0, y: prefersReducedMotion ? 0 : 25 },

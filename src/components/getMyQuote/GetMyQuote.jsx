@@ -1,12 +1,6 @@
 import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import {
-  FaUser,
-  FaEnvelope,
-  FaPhone,
-  FaClipboardList,
-  FaUpload,
-} from "react-icons/fa";
+import { FaUser, FaEnvelope, FaPhone, FaClipboardList } from "react-icons/fa";
 import emailjs from "@emailjs/browser";
 
 const pestOptions = {
@@ -87,39 +81,17 @@ const GetMyQuote = () => {
   const [statusMessage, setStatusMessage] = useState("");
   const [category, setCategory] = useState("");
   const [pest, setPest] = useState("");
-  const [previewImage, setPreviewImage] = useState(null);
-  const [uploadedFile, setUploadedFile] = useState(null);
-
-  const handleImageUpload = (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    setUploadedFile(file);
-    setPreviewImage(URL.createObjectURL(file));
-  };
 
   const sendEmail = (e) => {
     e.preventDefault();
     setLoading(true);
 
-    const formData = new FormData(formRef.current);
-
-    const templateParams = {
-      user_name: formData.get("user_name"),
-      user_email: formData.get("user_email"),
-      user_phone: formData.get("user_phone"),
-      pest_category: formData.get("pest_category"),
-      service_type: formData.get("service_type"),
-      message: formData.get("message"),
-    };
-
     emailjs
-      .send(
-        "service_xduutfh", // your service ID
-        "template_p3puvpw", // your template ID
-        templateParams,
-        "cqhkrA5mu9p8RaT5N", // your public key
-        uploadedFile ? [uploadedFile] : [] // 👈 attach file if exists
+      .sendForm(
+        "service_xduutfh", // Your service ID
+        "template_p3puvpw", // Your template ID
+        formRef.current, // Your form ref
+        "cqhkrA5mu9p8RaT5N" // Your public key
       )
       .then(
         () => {
@@ -128,8 +100,6 @@ const GetMyQuote = () => {
           formRef.current.reset();
           setCategory("");
           setPest("");
-          setPreviewImage(null);
-          setUploadedFile(null);
         },
         () => {
           setStatusMessage("❌ Something went wrong. Please try again.");
@@ -160,7 +130,6 @@ const GetMyQuote = () => {
           <form ref={formRef} onSubmit={sendEmail} className="space-y-6">
             {/* Grid layout for inputs */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Full Name */}
               <div className="relative">
                 <FaUser className="absolute left-4 top-1/2 transform -translate-y-1/2 text-emerald-600" />
                 <input
@@ -172,7 +141,6 @@ const GetMyQuote = () => {
                 />
               </div>
 
-              {/* Email */}
               <div className="relative">
                 <FaEnvelope className="absolute left-4 top-1/2 transform -translate-y-1/2 text-emerald-600" />
                 <input
@@ -184,7 +152,6 @@ const GetMyQuote = () => {
                 />
               </div>
 
-              {/* Phone */}
               <div className="relative md:col-span-2">
                 <FaPhone className="absolute left-4 top-1/2 transform -translate-y-1/2 text-emerald-600" />
                 <input
@@ -197,7 +164,6 @@ const GetMyQuote = () => {
               </div>
             </div>
 
-            {/* Pest Category */}
             <div className="relative">
               <FaClipboardList className="absolute left-4 top-1/2 transform -translate-y-1/2 text-emerald-600" />
               <select
@@ -219,7 +185,6 @@ const GetMyQuote = () => {
               </select>
             </div>
 
-            {/* Pest Type */}
             {category && (
               <div className="relative">
                 <select
@@ -239,35 +204,6 @@ const GetMyQuote = () => {
               </div>
             )}
 
-            {/* Upload Image with preview */}
-            <div className="relative">
-              <label className="flex items-center gap-3 cursor-pointer">
-                <FaUpload className="text-emerald-600" />
-                <span className="text-gray-700 font-medium">
-                  Upload Pest Image (optional)
-                </span>
-              </label>
-              <input
-                type="file"
-                name="pest_image"
-                accept="image/*"
-                onChange={handleImageUpload}
-                className="mt-2 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 
-                           file:rounded-lg file:border-0 file:text-sm file:font-semibold
-                           file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100"
-              />
-              {previewImage && (
-                <div className="mt-3">
-                  <img
-                    src={previewImage}
-                    alt="Preview"
-                    className="h-24 rounded-lg border object-cover"
-                  />
-                </div>
-              )}
-            </div>
-
-            {/* Message */}
             <div>
               <textarea
                 name="message"
@@ -278,7 +214,6 @@ const GetMyQuote = () => {
               ></textarea>
             </div>
 
-            {/* Submit */}
             <button
               type="submit"
               disabled={loading}

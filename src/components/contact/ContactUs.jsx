@@ -105,7 +105,7 @@ const ContactUs = () => {
                   href="mailto:info@lordicap.com"
                   className="text-gray-700 hover:underline font-medium"
                 >
-                  info@lordicap.com
+                  info@lordicapexterminating.com
                 </a>
               </div>
             </li>

@@ -1,5 +1,5 @@
 import React from "react";
-import AboutImg from "../../assets/aboutUsImg.jpg";
+import AboutImg from "../../assets/aboutUsImg.webp";
 import { motion } from "framer-motion";
 import {
   FaLeaf,

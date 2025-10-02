@@ -214,7 +214,7 @@ export default function Footer() {
                   href="mailto:info@lordicap.com"
                   className="hover:text-emerald-300"
                 >
-                  info@lordicap.com
+                  info@lordicapexterminating.com
                 </a>
               </li>
               {/* <li>Mon-Sat: 8:00-18:00</li> */}

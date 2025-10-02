@@ -8,9 +8,9 @@ const Layout = () => {
       <header>
         <NavBar />
       </header>
-      <mian>
+      <main>
         <AppRoutes />
-      </mian>
+      </main>
       <footer>
         <Footer />
       </footer>

@@ -11,8 +11,8 @@ import {
 } from "react-icons/fa";
 
 // Example assets (replace with actual from /assets)
-import ResidentialImg from "../../assets/Residential-Img.jpg";
-import CommercialImg from "../../assets/Commercial-Img.jpg";
+import ResidentialImg from "../../assets/Residential-Img.webp";
+import CommercialImg from "../../assets/Commercial-Img.webp";
 import WildlifeImg from "../../assets/WildLifeImg.jpg";
 
 const services = [
